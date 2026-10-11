@@ -37,15 +37,28 @@
 /* ---------- Reset ---------- */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; background: var(--bg); }
 
 body {
   font-family: var(--font);
-  background: var(--bg);
+  background: transparent;
   color: var(--text);
   line-height: 1.6;
   transition: background var(--transition), color var(--transition);
   overflow-x: hidden;
+}
+
+/* ---------- Vídeo de presentación de fondo ---------- */
+.bg-video {
+  position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  z-index: -2; pointer-events: none;
+}
+.bg-overlay {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(11, 14, 20, .72), rgba(11, 14, 20, .88));
+}
+[data-theme="light"] .bg-overlay {
+  background: linear-gradient(180deg, rgba(244, 246, 251, .80), rgba(244, 246, 251, .92));
 }
 
 img { max-width: 100%; display: block; }
@@ -410,6 +423,7 @@ input, select, textarea { font-family: inherit; font-size: 1rem; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
   .marquee__track { animation: none; }
   .hero__art { animation: none; }
+  .bg-video { display: none; }
 }
 
 @media (max-width: 768px) {

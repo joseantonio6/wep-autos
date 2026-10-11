@@ -430,11 +430,11 @@ function init() {
   animateCounters();
   observeReveals();
 
-  // Hero: vídeo montaje con auto destacado de respaldo
+  // Hero: vídeo de un auto destacado (el montaje de presentación va de fondo)
   const heroCar = VEHICLES.find((v) => v.id === 8);
   $("#hero-car").innerHTML = `
     <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="${imgPath(heroCar)}">
-      <source src="assets/video/hero.mp4" type="video/mp4" />
+      <source src="${vidPath(heroCar)}" type="video/mp4" />
     </video>`;
 }
 
