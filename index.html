@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoPrime — Concesionario Premium</title>
+  <meta name="description" content="AutoPrime: concesionario premium de autos deportivos, SUV y eléctricos. Busca, filtra y guarda tus favoritos." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Barra de progreso de lectura -->
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- ===== Barra de navegación ===== -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <a href="#inicio" class="brand">
+        <span class="brand__logo">AP</span>
+        <span class="brand__name">Auto<span class="brand__accent">Prime</span></span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#inicio" class="nav__link">Inicio</a>
+        <a href="#catalogo" class="nav__link">Catálogo</a>
+        <a href="#comparativa" class="nav__link">Comparativa</a>
+        <a href="#favoritos" class="nav__link">Favoritos <span class="badge" id="fav-count">0</span></a>
+        <a href="#contacto" class="nav__link">Contacto</a>
+      </nav>
+      <div class="navbar__actions">
+        <button class="icon-btn" id="theme-toggle" title="Cambiar tema" aria-label="Cambiar tema">🌙</button>
+        <button class="btn btn--primary" id="btn-menu" aria-label="Abrir menú">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="inicio">
+      <div class="hero__content">
+        <p class="hero__eyebrow">Concesionario premium · Desde 2012</p>
+        <h1 class="hero__title">Encuentra el auto de <span class="grad">tus sueños</span></h1>
+        <p class="hero__subtitle">Más de 120 vehículos certificados, garantía de 3 años y financiación al instante. Explora, compara y guarda tus favoritos.</p>
+        <form class="hero__search" id="hero-search" role="search">
+          <input type="search" id="hero-search-input" placeholder="Busca por marca o modelo… (ej. BMW, Mustang)" aria-label="Buscar vehículo" />
+          <button type="submit" class="btn btn--primary">Buscar</button>
+        </form>
+        <div class="hero__cta">
+          <a href="#catalogo" class="btn btn--ghost">Ver catálogo ↓</a>
+          <a href="#contacto" class="btn btn--outline">Agendar prueba</a>
+        </div>
+      </div>
+      <div class="hero__art" aria-hidden="true">
+        <div class="hero__car" id="hero-car"></div>
+      </div>
+    </section>
+
+    <!-- ===== Cifras ===== -->
+    <section class="stats" aria-label="Cifras del concesionario">
+      <div class="stat"><span class="stat__num" data-count="120">0</span><span class="stat__label">Vehículos en stock</span></div>
+      <div class="stat"><span class="stat__num" data-count="15">0</span><span class="stat__label">Años de experiencia</span></div>
+      <div class="stat"><span class="stat__num" data-count="98">0</span><span class="stat__label">% clientes satisfechos</span></div>
+      <div class="stat"><span class="stat__num" data-count="3">0</span><span class="stat__label">Años de garantía</span></div>
+    </section>
+
+    <!-- ===== Marquesina de marcas ===== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>BMW</span><span>·</span><span>Ford</span><span>·</span><span>Tesla</span><span>·</span><span>Porsche</span><span>·</span><span>Toyota</span><span>·</span><span>Audi</span><span>·</span><span>Mercedes</span><span>·</span><span>Chevrolet</span><span>·</span><span>Honda</span><span>·</span><span>Volvo</span><span>·</span><span>Nissan</span><span>·</span><span>Hyundai</span><span>·</span><span>Lamborghini</span><span>·</span><span>Jeep</span><span>·</span><span>BMW</span><span>·</span><span>Ford</span><span>·</span><span>Tesla</span><span>·</span><span>Porsche</span><span>·</span><span>Toyota</span><span>·</span><span>Audi</span><span>·</span><span>Mercedes</span><span>·</span><span>Chevrolet</span><span>·</span><span>Honda</span><span>·</span><span>Volvo</span><span>·</span><span>Nissan</span><span>·</span><span>Hyundai</span><span>·</span><span>Lamborghini</span><span>·</span><span>Jeep</span>
+      </div>
+    </div>
+
+    <!-- ===== Catálogo ===== -->
+    <section class="catalogo" id="catalogo">
+      <div class="section-head">
+        <h2 class="section-title">Catálogo</h2>
+        <p class="section-sub">Filtra por marca, precio o tipo. Ordena como prefieras.</p>
+      </div>
+
+      <div class="filtros" id="filtros">
+        <div class="filtro">
+          <label for="f-buscar">Buscar</label>
+          <input type="search" id="f-buscar" placeholder="Marca o modelo…" />
+        </div>
+        <div class="filtro">
+          <label for="f-marca">Marca</label>
+          <select id="f-marca"><option value="">Todas</option></select>
+        </div>
+        <div class="filtro">
+          <label for="f-tipo">Tipo</label>
+          <select id="f-tipo">
+            <option value="">Todos</option>
+            <option value="Deportivo">Deportivo</option>
+            <option value="SUV">SUV</option>
+            <option value="Sedán">Sedán</option>
+            <option value="Eléctrico">Eléctrico</option>
+            <option value="Pickup">Pickup</option>
+          </select>
+        </div>
+        <div class="filtro">
+          <label for="f-precio">Precio máx.</label>
+          <select id="f-precio">
+            <option value="">Sin límite</option>
+            <option value="30000">Hasta $30.000</option>
+            <option value="50000">Hasta $50.000</option>
+            <option value="80000">Hasta $80.000</option>
+            <option value="120000">Hasta $120.000</option>
+          </select>
+        </div>
+        <div class="filtro">
+          <label for="f-orden">Ordenar</label>
+          <select id="f-orden">
+            <option value="destacado">Destacados</option>
+            <option value="precio-asc">Precio: menor a mayor</option>
+            <option value="precio-desc">Precio: mayor a menor</option>
+            <option value="hp-desc">Potencia: mayor a menor</option>
+            <option value="anio-desc">Año: más reciente</option>
+          </select>
+        </div>
+        <button class="btn btn--ghost" id="f-limpiar">Limpiar filtros</button>
+      </div>
+
+      <div class="grid" id="grid" aria-live="polite"></div>
+      <div class="vacio hidden" id="vacio">
+        <p>😕 No encontramos vehículos con esos filtros.</p>
+        <button class="btn btn--primary" id="vacio-btn">Ver todos</button>
+      </div>
+    </section>
+
+    <!-- ===== Tabla comparativa ===== -->
+    <section class="comparativa" id="comparativa">
+      <div class="section-head reveal">
+        <h2 class="section-title">Tabla comparativa</h2>
+        <p class="section-sub">Todos los modelos de un vistazo. Haz clic en una cabecera para ordenar.</p>
+      </div>
+      <p class="tabla-resumen reveal" id="tabla-resumen"></p>
+      <div class="tabla-wrap reveal">
+        <table class="tabla" id="tabla-cars">
+          <thead>
+            <tr>
+              <th data-sort="marca">Modelo</th>
+              <th data-sort="tipo">Tipo</th>
+              <th data-sort="anio" class="num">Año</th>
+              <th data-sort="hp" class="num">CV</th>
+              <th data-sort="cero" class="num">0-100 (s)</th>
+              <th data-sort="vel" class="num">Vel. máx (km/h)</th>
+              <th data-sort="precio" class="num">Precio</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== Favoritos ===== -->
+    <section class="favoritos" id="favoritos">
+      <div class="section-head">
+        <h2 class="section-title">Tus favoritos</h2>
+        <p class="section-sub">Se guardan en tu navegador (localStorage).</p>
+      </div>
+      <div class="grid grid--fav" id="grid-fav"></div>
+      <p class="vacio" id="fav-vacio">Aún no tienes favoritos. Toca el ♥ en cualquier auto.</p>
+    </section>
+
+    <!-- ===== Contacto ===== -->
+    <section class="contacto" id="contacto">
+      <div class="section-head">
+        <h2 class="section-title">Contacto</h2>
+        <p class="section-sub">Cuéntanos qué buscas y te llamamos en menos de 24 h.</p>
+      </div>
+      <form class="contacto__form" id="contacto-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="c-nombre">Nombre</label>
+            <input type="text" id="c-nombre" required placeholder="Tu nombre" />
+          </div>
+          <div class="form-group">
+            <label for="c-email">Correo</label>
+            <input type="email" id="c-email" required placeholder="tu@correo.com" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="c-mensaje">Mensaje</label>
+          <textarea id="c-mensaje" rows="4" required placeholder="Me interesa un SUV eléctrico…"></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary">Enviar mensaje</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__claim">Esta página web fue hecha por estudiantes del IPPJB, la cual es para fines educativos.</p>
+    <p>© 2026 AutoPrime · Hecho con HTML, CSS y JavaScript puro.</p>
+    <p class="footer__links">
+      <a href="#inicio">Inicio</a> · <a href="#catalogo">Catálogo</a> ·
+      <a href="#comparativa">Comparativa</a> · <a href="#contacto">Contacto</a>
+    </p>
+    <details class="creditos">
+      <summary>Créditos de las imágenes (Wikimedia Commons · licencias libres)</summary>
+      <ul id="creditos-lista"></ul>
+      <p class="creditos__note">Vídeos generados con ffmpeg a partir de las mismas fotografías.</p>
+    </details>
+  </footer>
+
+  <!-- ===== Modal de detalle ===== -->
+  <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal__backdrop" id="modal-backdrop"></div>
+    <div class="modal__card">
+      <button class="modal__close" id="modal-close" aria-label="Cerrar">✕</button>
+      <div class="modal__art" id="modal-art"></div>
+      <div class="modal__body">
+        <p class="modal__tag" id="modal-tag"></p>
+        <h3 class="modal__title" id="modal-title"></h3>
+        <p class="modal__price" id="modal-price"></p>
+        <p class="modal__desc" id="modal-desc"></p>
+        <div class="modal__specs" id="modal-specs"></div>
+        <p class="modal__credit" id="modal-credit"></p>
+        <div class="modal__actions">
+          <button class="btn btn--primary" id="modal-fav">♥ Guardar en favoritos</button>
+          <a href="#contacto" class="btn btn--outline" id="modal-contact">Pedir información</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
