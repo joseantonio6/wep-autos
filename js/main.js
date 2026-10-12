@@ -1,7 +1,8 @@
 /* ============================================================
    AutoPrime — Lógica de la aplicación
-   Catálogo con imágenes y vídeos reales, filtros, favoritos
-   (localStorage), modal, tabla comparativa, tema y animaciones.
+   Portal (SPA): cada botón cambia el body manteniendo header y
+   footer. Catálogo con imágenes y vídeos reales, filtros,
+   favoritos (localStorage), tabla comparativa, tema y animaciones.
    ============================================================ */
 
 "use strict";
@@ -185,6 +186,62 @@ function bindCardMedia(scope) {
   });
 }
 
+/* ---------- Inicio: destacados, comparativa rápida y favoritos ---------- */
+/* Selección curada de modelos para la portada */
+const DESTACADOS = [8, 13, 4, 3]; // Corvette C8, Huracán EVO, 911 Carrera S, Model 3
+
+function renderDestacados() {
+  const cont = $("#grid-destacados");
+  if (!cont) return;
+  const lista = DESTACADOS.map((id) => VEHICLES.find((v) => v.id === id)).filter(Boolean);
+  cont.innerHTML = lista.map((v, i) => cardHTML(v, i)).join("");
+  bindCardMedia(cont);
+}
+
+function renderComparativaRapida() {
+  const body = $("#tabla-mini-body");
+  if (!body) return;
+  const top = [...VEHICLES].sort((a, b) => b.hp - a.hp).slice(0, 4);
+  body.innerHTML = top.map((v) => `
+    <tr data-id="${v.id}">
+      <td class="tabla__model">
+        <img src="${imgPath(v)}" alt="" loading="lazy" />
+        <span>${esc(v.marca)} <strong>${esc(v.modelo)}</strong></span>
+      </td>
+      <td class="num">${v.hp}</td>
+      <td class="num">${v.cero.toLocaleString("es-ES")}</td>
+      <td class="num">${v.vel}</td>
+      <td class="num">${fmt(v.precio)}</td>
+      <td class="tabla__act">
+        <button class="btn btn--ghost btn--xs" data-detail="${v.id}">Detalle</button>
+        <button class="btn btn--xs ${state.favoritos.has(v.id) ? "btn--primary" : "btn--outline"}" data-fav="${v.id}">
+          ${state.favoritos.has(v.id) ? "♥" : "♡"}
+        </button>
+      </td>
+    </tr>`).join("");
+}
+
+function renderFavTeaser() {
+  const cont = $("#fav-teaser");
+  if (!cont) return;
+  const favs = VEHICLES.filter((v) => state.favoritos.has(v.id));
+  if (!favs.length) {
+    cont.innerHTML = `
+      <div class="fav-teaser__empty">
+        <p>Aún no has guardado ningún auto. Toca el <strong>♡</strong> en cualquier tarjeta para añadirlo aquí.</p>
+        <a href="#catalogo" class="btn btn--primary">Explorar el catálogo</a>
+      </div>`;
+    return;
+  }
+  cont.innerHTML = `
+    <p class="fav-teaser__count">Tienes <strong>${favs.length}</strong> ${favs.length === 1 ? "auto guardado" : "autos guardados"}.</p>
+    <div class="grid grid--fav">${favs.slice(0, 3).map((v, i) => cardHTML(v, i)).join("")}</div>
+    <div class="home-sec__more">
+      <a href="#favoritos" class="btn btn--ghost">Ver todos mis favoritos →</a>
+    </div>`;
+  bindCardMedia(cont);
+}
+
 /* ---------- Tabla comparativa ---------- */
 const TABLA_COLS = [
   { key: "marca",  label: "Modelo",      type: "text" },
@@ -243,37 +300,71 @@ function setSort(key) {
   renderTabla();
 }
 
-/* ---------- Modal ---------- */
-function openModal(id) {
-  const v = VEHICLES.find((x) => x.id === +id);
-  if (!v) return;
-  $("#modal-art").innerHTML = `
-    <video class="modal__video" controls autoplay muted loop playsinline poster="${imgPath(v)}">
-      <source src="${vidPath(v)}" type="video/mp4" />
-    </video>`;
-  $("#modal-tag").textContent = `${v.tipo} · ${v.anio}`;
-  $("#modal-title").textContent = `${v.marca} ${v.modelo}`;
-  $("#modal-price").textContent = fmt(v.precio) + " USD";
-  $("#modal-desc").textContent = v.desc;
-  $("#modal-specs").innerHTML = [
+/* ---------- Portal de detalle (vista dentro de la misma página) ---------- */
+function detalleHTML(v) {
+  const c = CREDITS[v.id];
+  const fav = state.favoritos.has(v.id);
+  const relacionados = VEHICLES.filter((x) => x.tipo === v.tipo && x.id !== v.id).slice(0, 3);
+  const specs = [
     ["Potencia", `${v.hp} CV`],
     ["0-100 km/h", `${v.cero} s`],
     ["Vel. máx.", `${v.vel} km/h`],
+    ["Año", `${v.anio}`],
+    ["Tipo", v.tipo],
     ["Precio", fmt(v.precio)],
-  ].map(([k, val]) => `<div class="spec"><div class="spec__k">${k}</div><div class="spec__v">${val}</div></div>`).join("");
-  const c = CREDITS[v.id];
-  $("#modal-credit").innerHTML = c
-    ? `📷 Foto: ${esc(c.a)} — ${esc(c.l)} (Wikimedia Commons)`
-    : "";
-  $("#modal-fav").textContent = state.favoritos.has(v.id) ? "♥ En favoritos" : "♥ Guardar en favoritos";
-  $("#modal").classList.remove("hidden");
-  document.body.style.overflow = "hidden";
+  ];
+  return `
+  <a class="detalle__back" href="#catalogo">← Volver al catálogo</a>
+  <div class="detalle__grid">
+    <div class="detalle__media">
+      <video class="detalle__video" controls autoplay muted loop playsinline poster="${imgPath(v)}">
+        <source src="${vidPath(v)}" type="video/mp4" />
+      </video>
+    </div>
+    <div class="detalle__info">
+      <p class="detalle__tag">${esc(v.tipo)} · ${v.anio}</p>
+      <h2 class="detalle__title">${esc(v.marca)} ${esc(v.modelo)}</h2>
+      <p class="detalle__price">${fmt(v.precio)} <small>USD</small></p>
+      <p class="detalle__desc">${esc(v.desc)}</p>
+      <div class="detalle__specs">
+        ${specs.map(([k, val]) => `<div class="spec"><div class="spec__k">${esc(k)}</div><div class="spec__v">${esc(String(val))}</div></div>`).join("")}
+      </div>
+      ${c ? `<p class="detalle__credit">📷 Foto: ${esc(c.a)} — ${esc(c.l)} (Wikimedia Commons)</p>` : ""}
+      <div class="detalle__actions">
+        <button class="btn ${fav ? "btn--primary" : "btn--ghost"}" data-fav="${v.id}">${fav ? "♥ En favoritos" : "♡ Guardar en favoritos"}</button>
+        <a href="#contacto" class="btn btn--outline">Pedir información</a>
+        <a href="#comparativa" class="btn btn--outline">Comparar</a>
+      </div>
+    </div>
+  </div>
+  ${relacionados.length ? `
+  <div class="detalle__rel">
+    <h3 class="detalle__rel-title">También te puede interesar</h3>
+    <div class="detalle__rel-grid">
+      ${relacionados.map((r) => `
+        <a class="detalle__rel-card" href="#detalle/${r.id}" data-detail="${r.id}">
+          <img src="${imgPath(r)}" alt="${esc(r.marca)} ${esc(r.modelo)}" loading="lazy" decoding="async" />
+          <span class="detalle__rel-name">${esc(r.marca)} ${esc(r.modelo)}</span>
+          <span class="detalle__rel-price">${fmt(r.precio)}</span>
+        </a>`).join("")}
+    </div>
+  </div>` : ""}`;
 }
-function closeModal() {
-  $("#modal").classList.add("hidden");
-  document.body.style.overflow = "";
-  const vid = $("#modal-art video");
-  if (vid) vid.pause();
+
+function renderDetalle(id) {
+  const v = VEHICLES.find((x) => x.id === +id);
+  const cont = $("#detalle-contenido");
+  if (!cont) return;
+  if (!v) { cont.innerHTML = ""; location.hash = "#catalogo"; return; }
+  cont.innerHTML = detalleHTML(v);
+  document.title = `${v.marca} ${v.modelo} — AutoPrime`;
+}
+
+/* Abre el portal de detalle (manteniendo header y footer) */
+function openDetail(id) {
+  const hash = `#detalle/${+id}`;
+  if (location.hash === hash) router();
+  else location.hash = hash;
 }
 
 /* ---------- Favoritos ---------- */
@@ -284,6 +375,16 @@ function toggleFav(id) {
   localStorage.setItem("autoprime-fav", JSON.stringify([...state.favoritos]));
   renderGrid();
   renderTabla();
+  renderComparativaRapida();
+  renderFavTeaser();
+  // Refrescar el botón de favoritos del portal de detalle (sin recargar el vídeo)
+  const btn = $("#detalle-contenido [data-fav]");
+  if (btn && +btn.dataset.fav === id) {
+    const on = state.favoritos.has(id);
+    btn.innerHTML = on ? "♥ En favoritos" : "♡ Guardar en favoritos";
+    btn.classList.toggle("btn--primary", on);
+    btn.classList.toggle("btn--ghost", !on);
+  }
 }
 
 /* ---------- Toast ---------- */
@@ -356,7 +457,8 @@ function bindEvents() {
     state.filtros.buscar = $("#hero-search-input").value.trim();
     $("#f-buscar").value = state.filtros.buscar;
     renderGrid();
-    $("#catalogo").scrollIntoView({ behavior: "smooth" });
+    if (location.hash === "#catalogo") showView("catalogo");
+    else location.hash = "#catalogo";
   });
 
   // Filtros
@@ -373,27 +475,17 @@ function bindEvents() {
   });
   $("#vacio-btn").addEventListener("click", () => $("#f-limpiar").click());
 
-  // Delegación: favoritos, detalle y orden de tabla
+  // Delegación: favoritos, detalle (portal) y orden de tabla
   document.addEventListener("click", (e) => {
     const fav = e.target.closest("[data-fav]");
     if (fav) { e.stopPropagation(); toggleFav(fav.dataset.fav); return; }
     const th = e.target.closest("#tabla-cars th[data-sort]");
     if (th) { setSort(th.dataset.sort); return; }
     const tr = e.target.closest("#tabla-body tr");
-    if (tr && !e.target.closest("button")) { openModal(tr.dataset.id); return; }
+    if (tr && !e.target.closest("button")) { openDetail(tr.dataset.id); return; }
     const det = e.target.closest("[data-detail]");
-    if (det) { openModal(det.dataset.detail); return; }
+    if (det) { openDetail(det.dataset.detail); return; }
   });
-
-  // Modal
-  $("#modal-close").addEventListener("click", closeModal);
-  $("#modal-backdrop").addEventListener("click", closeModal);
-  $("#modal-fav").addEventListener("click", () => {
-    const id = $("#modal-title").textContent;
-    const v = VEHICLES.find((x) => `${x.marca} ${x.modelo}` === id);
-    if (v) { toggleFav(v.id); $("#modal-fav").textContent = state.favoritos.has(v.id) ? "♥ En favoritos" : "♥ Guardar en favoritos"; }
-  });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
 
   // Tema
   $("#theme-toggle").addEventListener("click", toggleTheme);
@@ -415,8 +507,52 @@ function bindEvents() {
   });
 }
 
+/* ---------- Portal: enrutado de vistas (SPA) ---------- */
+/* El header y el footer no cambian; solo se muestra la vista activa.
+   Cada botón/enlace de la web es un portal: cambia el body según el
+   contenido a presentar sin salir de la misma página/pestaña. */
+const VIEWS = ["inicio", "catalogo", "comparativa", "favoritos", "contacto", "detalle"];
+const VIEW_TITLES = {
+  inicio: "AutoPrime — Concesionario Premium",
+  catalogo: "Catálogo — AutoPrime",
+  comparativa: "Comparativa — AutoPrime",
+  favoritos: "Favoritos — AutoPrime",
+  contacto: "Contacto — AutoPrime",
+};
+let countersDone = false;
+
+/* Interpreta el hash: #detalle/<id> o #<vista> */
+function parseHash() {
+  const h = (location.hash || "").replace(/^#/, "");
+  const m = h.match(/^detalle\/(\d+)$/);
+  if (m) return { view: "detalle", id: +m[1] };
+  return { view: VIEWS.includes(h) ? h : "inicio", id: null };
+}
+
+function showView(name) {
+  if (!VIEWS.includes(name)) name = "inicio";
+  $$(".view").forEach((v) => v.classList.toggle("active", v.dataset.view === name));
+  // En el detalle, mantén resaltado el enlace de Catálogo
+  const navName = name === "detalle" ? "catalogo" : name;
+  $$(".nav__link").forEach((a) => a.classList.toggle("active", a.dataset.view === navName));
+  if (VIEW_TITLES[name]) document.title = VIEW_TITLES[name];
+  window.scrollTo({ top: 0, behavior: "instant" });
+  observeReveals();
+  if (name === "inicio" && !countersDone) { countersDone = true; animateCounters(); }
+}
+
+function router() {
+  const { view, id } = parseHash();
+  if (view === "detalle") renderDetalle(id);
+  showView(view);
+}
+
 /* ---------- Init ---------- */
+let inited = false;
 function init() {
+  if (inited) return; // idempotente: evita duplicar listeners si se dispara dos veces
+  inited = true;
+
   // Poblar select de marcas
   const marcas = [...new Set(VEHICLES.map((v) => v.marca))].sort();
   $("#f-marca").innerHTML = '<option value="">Todas</option>' + marcas.map((m) => `<option>${m}</option>`).join("");
@@ -426,8 +562,10 @@ function init() {
   bindScrollProgress();
   renderGrid();
   renderTabla();
+  renderDestacados();
+  renderComparativaRapida();
+  renderFavTeaser();
   renderCreditos();
-  animateCounters();
   observeReveals();
 
   // Hero: vídeo de un auto destacado (el montaje de presentación va de fondo)
@@ -436,6 +574,10 @@ function init() {
     <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="${imgPath(heroCar)}">
       <source src="${vidPath(heroCar)}" type="video/mp4" />
     </video>`;
+
+  // Portal: enrutado por hash (#inicio, #catalogo, …)
+  window.addEventListener("hashchange", router);
+  router();
 }
 
 document.addEventListener("DOMContentLoaded", init);

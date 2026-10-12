@@ -22,16 +22,16 @@
   <!-- ===== Barra de navegación ===== -->
   <header class="navbar" id="navbar">
     <div class="navbar__inner">
-      <a href="#inicio" class="brand">
+      <a href="#inicio" class="brand" data-view="inicio">
         <span class="brand__logo">AP</span>
         <span class="brand__name">Auto<span class="brand__accent">Prime</span></span>
       </a>
       <nav class="nav" id="nav">
-        <a href="#inicio" class="nav__link">Inicio</a>
-        <a href="#catalogo" class="nav__link">Catálogo</a>
-        <a href="#comparativa" class="nav__link">Comparativa</a>
-        <a href="#favoritos" class="nav__link">Favoritos <span class="badge" id="fav-count">0</span></a>
-        <a href="#contacto" class="nav__link">Contacto</a>
+        <a href="#inicio" class="nav__link" data-view="inicio">Inicio</a>
+        <a href="#catalogo" class="nav__link" data-view="catalogo">Catálogo</a>
+        <a href="#comparativa" class="nav__link" data-view="comparativa">Comparativa</a>
+        <a href="#favoritos" class="nav__link" data-view="favoritos">Favoritos <span class="badge" id="fav-count">0</span></a>
+        <a href="#contacto" class="nav__link" data-view="contacto">Contacto</a>
       </nav>
       <div class="navbar__actions">
         <button class="icon-btn" id="theme-toggle" title="Cambiar tema" aria-label="Cambiar tema">🌙</button>
@@ -40,7 +40,9 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
+    <!-- ===== Vista: Inicio ===== -->
+    <div class="view" data-view="inicio">
     <!-- ===== Hero ===== -->
     <section class="hero" id="inicio">
       <div class="hero__content">
@@ -76,7 +78,106 @@
       </div>
     </div>
 
-    <!-- ===== Catálogo ===== -->
+    <!-- ===== Destacados ===== -->
+    <section class="home-sec" id="destacados">
+      <div class="section-head reveal">
+        <h2 class="section-title">Destacados de la semana</h2>
+        <p class="section-sub">Una selección de nuestros modelos más deseados.</p>
+      </div>
+      <div class="grid grid--4" id="grid-destacados"></div>
+      <div class="home-sec__more reveal">
+        <a href="#catalogo" class="btn btn--primary">Ver todo el catálogo →</a>
+      </div>
+    </section>
+
+    <!-- ===== Comparativa rápida ===== -->
+    <section class="home-sec" id="comparativa-rapida">
+      <div class="section-head reveal">
+        <h2 class="section-title">Comparativa rápida</h2>
+        <p class="section-sub">Los modelos más potentes, cara a cara. En la sección Comparativa puedes ordenar la tabla completa.</p>
+      </div>
+      <div class="tabla-wrap reveal">
+        <table class="tabla tabla--mini">
+          <thead>
+            <tr>
+              <th>Modelo</th>
+              <th class="num">CV</th>
+              <th class="num">0-100 (s)</th>
+              <th class="num">Vel. máx (km/h)</th>
+              <th class="num">Precio</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-mini-body"></tbody>
+        </table>
+      </div>
+      <div class="home-sec__more reveal">
+        <a href="#comparativa" class="btn btn--ghost">Ver comparativa completa →</a>
+      </div>
+    </section>
+
+    <!-- ===== Favoritos (resumen) ===== -->
+    <section class="home-sec" id="favoritos-teaser">
+      <div class="section-head reveal">
+        <h2 class="section-title">Tus favoritos</h2>
+        <p class="section-sub">Guarda los autos que te gustan y compáralos cuando quieras.</p>
+      </div>
+      <div id="fav-teaser" class="reveal"></div>
+    </section>
+
+    <!-- ===== Servicios ===== -->
+    <section class="home-sec" id="servicios">
+      <div class="section-head reveal">
+        <h2 class="section-title">Por qué elegir AutoPrime</h2>
+        <p class="section-sub">Más de una década poniendo a las personas al volante.</p>
+      </div>
+      <div class="features">
+        <article class="feature reveal">
+          <span class="feature__ico">🛡️</span>
+          <h3 class="feature__title">Garantía de 3 años</h3>
+          <p class="feature__text">Todos nuestros vehículos incluyen garantía oficial y una revisión de 150 puntos.</p>
+        </article>
+        <article class="feature reveal">
+          <span class="feature__ico">💳</span>
+          <h3 class="feature__title">Financiación al instante</h3>
+          <p class="feature__text">Aprueba tu crédito en minutos, con o sin entrada, y a tu medida.</p>
+        </article>
+        <article class="feature reveal">
+          <span class="feature__ico">🚚</span>
+          <h3 class="feature__title">Entrega a domicilio</h3>
+          <p class="feature__text">Llevamos tu auto hasta tu puerta en todo el país, sin coste extra.</p>
+        </article>
+        <article class="feature reveal">
+          <span class="feature__ico">🔧</span>
+          <h3 class="feature__title">Servicio posventa</h3>
+          <p class="feature__text">Taller propio, repuestos originales y mantenimiento con cita previa.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Contacto rápido ===== -->
+    <section class="home-sec" id="contacto-rapido">
+      <div class="cta-band reveal">
+        <div class="cta-band__text">
+          <h2 class="cta-band__title">¿Listo para tu próximo auto?</h2>
+          <p class="cta-band__sub">Visítanos o escríbenos: te llamamos en menos de 24 horas.</p>
+          <ul class="cta-band__info">
+            <li>📞 +1 (809) 555-0123</li>
+            <li>✉️ ventas@autoprime.do</li>
+            <li>📍 Av. Winston Churchill 123, Santo Domingo</li>
+            <li>🕘 Lun–Sáb · 9:00–19:00</li>
+          </ul>
+        </div>
+        <div class="cta-band__actions">
+          <a href="#contacto" class="btn btn--primary">Agendar una prueba</a>
+          <a href="#catalogo" class="btn btn--outline">Explorar catálogo</a>
+        </div>
+      </div>
+    </section>
+    </div><!-- /vista inicio -->
+
+    <!-- ===== Vista: Catálogo ===== -->
+    <div class="view" data-view="catalogo">
     <section class="catalogo" id="catalogo">
       <div class="section-head">
         <h2 class="section-title">Catálogo</h2>
@@ -132,8 +233,10 @@
         <button class="btn btn--primary" id="vacio-btn">Ver todos</button>
       </div>
     </section>
+    </div><!-- /vista catálogo -->
 
-    <!-- ===== Tabla comparativa ===== -->
+    <!-- ===== Vista: Comparativa ===== -->
+    <div class="view" data-view="comparativa">
     <section class="comparativa" id="comparativa">
       <div class="section-head reveal">
         <h2 class="section-title">Tabla comparativa</h2>
@@ -158,8 +261,10 @@
         </table>
       </div>
     </section>
+    </div><!-- /vista comparativa -->
 
-    <!-- ===== Favoritos ===== -->
+    <!-- ===== Vista: Favoritos ===== -->
+    <div class="view" data-view="favoritos">
     <section class="favoritos" id="favoritos">
       <div class="section-head">
         <h2 class="section-title">Tus favoritos</h2>
@@ -168,8 +273,10 @@
       <div class="grid grid--fav" id="grid-fav"></div>
       <p class="vacio" id="fav-vacio">Aún no tienes favoritos. Toca el ♥ en cualquier auto.</p>
     </section>
+    </div><!-- /vista favoritos -->
 
-    <!-- ===== Contacto ===== -->
+    <!-- ===== Vista: Contacto ===== -->
+    <div class="view" data-view="contacto">
     <section class="contacto" id="contacto">
       <div class="section-head">
         <h2 class="section-title">Contacto</h2>
@@ -193,6 +300,14 @@
         <button type="submit" class="btn btn--primary">Enviar mensaje</button>
       </form>
     </section>
+    </div><!-- /vista contacto -->
+
+    <!-- ===== Vista: Detalle de vehículo (portal) ===== -->
+    <div class="view" data-view="detalle">
+    <section class="detalle" id="detalle">
+      <div id="detalle-contenido"></div>
+    </section>
+    </div><!-- /vista detalle -->
   </main>
 
   <footer class="footer">
@@ -208,27 +323,6 @@
       <p class="creditos__note">Vídeos generados con ffmpeg a partir de las mismas fotografías.</p>
     </details>
   </footer>
-
-  <!-- ===== Modal de detalle ===== -->
-  <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal__backdrop" id="modal-backdrop"></div>
-    <div class="modal__card">
-      <button class="modal__close" id="modal-close" aria-label="Cerrar">✕</button>
-      <div class="modal__art" id="modal-art"></div>
-      <div class="modal__body">
-        <p class="modal__tag" id="modal-tag"></p>
-        <h3 class="modal__title" id="modal-title"></h3>
-        <p class="modal__price" id="modal-price"></p>
-        <p class="modal__desc" id="modal-desc"></p>
-        <div class="modal__specs" id="modal-specs"></div>
-        <p class="modal__credit" id="modal-credit"></p>
-        <div class="modal__actions">
-          <button class="btn btn--primary" id="modal-fav">♥ Guardar en favoritos</button>
-          <a href="#contacto" class="btn btn--outline" id="modal-contact">Pedir información</a>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <div class="toast hidden" id="toast" role="status"></div>
 
