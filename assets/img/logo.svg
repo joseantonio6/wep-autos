@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="AutoPrime">
+  <defs>
+    <linearGradient id="ap-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff3d5a"/>
+      <stop offset="1" stop-color="#ffb020"/>
+    </linearGradient>
+    <linearGradient id="ap-shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".28"/>
+      <stop offset=".55" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Placa redondeada con degradado de marca -->
+  <rect width="512" height="512" rx="118" fill="url(#ap-grad)"/>
+  <rect width="512" height="512" rx="118" fill="url(#ap-shine)"/>
+
+  <!-- Monograma AP -->
+  <text x="256" y="238" text-anchor="middle" dominant-baseline="central"
+        font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-weight="900"
+        font-size="236" fill="#ffffff" letter-spacing="-12">AP</text>
+
+  <!-- Línea de carretera / velocidad -->
+  <rect x="150" y="366" width="212" height="26" rx="13" fill="#ffffff" opacity=".95"/>
+  <rect x="196" y="404" width="120" height="18" rx="9" fill="#ffffff" opacity=".55"/>
+</svg>
