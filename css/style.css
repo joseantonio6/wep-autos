@@ -248,11 +248,20 @@ img.brand__logo { background: none; object-fit: contain; }
   border-top: 1px solid var(--border); padding: 2rem 1.2rem; text-align: center;
   color: var(--text-dim); font-size: .9rem; display: flex; flex-direction: column; gap: .4rem;
 }
-.footer__claim {
-  max-width: 680px; margin: 0 auto .5rem; color: var(--text); font-weight: 600; font-size: .95rem;
-}
 .footer__links a { color: var(--text-dim); transition: color var(--transition); }
 .footer__links a:hover { color: var(--accent); }
+.footer__bottom {
+  display: flex; flex-direction: column; align-items: center; gap: .25rem;
+  margin-top: .6rem; padding-top: 1rem; border-top: 1px solid var(--border); width: 100%;
+}
+.footer__copy { color: var(--text); font-weight: 600; font-size: .85rem; }
+.footer__edu { font-size: .78rem; font-weight: 400; opacity: .85; }
+.footer__terms {
+  display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; justify-content: center;
+  margin-top: .35rem; font-size: .8rem;
+}
+.footer__terms span { color: var(--text-dim); transition: color var(--transition); }
+.footer__terms span:hover { color: var(--accent); }
 
 /* ---------- Portal de detalle (vista dentro de la misma página) ---------- */
 .detalle { max-width: 1200px; margin: 0 auto; padding: 2.5rem 1.2rem; border-top: 1px solid var(--border); }
