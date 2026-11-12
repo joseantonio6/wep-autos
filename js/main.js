@@ -547,6 +547,96 @@ function router() {
   showView(view);
 }
 
+/* ---------- Google Sign-In (login por Google) ---------- */
+// Sustituye este valor por tu Client ID de Google Cloud Console
+// (APIs y servicios -> Credenciales -> ID de cliente de OAuth 2.0 -> Aplicación web).
+// Orígenes autorizados: http://localhost, https://tu-dominio, https://joseantonio6.github.io
+const GOOGLE_CLIENT_ID = "TU_CLIENT_ID.apps.googleusercontent.com";
+const GOOGLE_AUTH_KEY = "ap_google_user";
+
+function decodeJwtPayload(token) {
+  try {
+    const base64 = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+    return JSON.parse(decodeURIComponent(escape(atob(base64))));
+  } catch (e) {
+    return null;
+  }
+}
+
+function getGoogleUser() {
+  try { return JSON.parse(localStorage.getItem(GOOGLE_AUTH_KEY)); } catch (e) { return null; }
+}
+
+function setGoogleUser(u) {
+  if (u) localStorage.setItem(GOOGLE_AUTH_KEY, JSON.stringify(u));
+  else localStorage.removeItem(GOOGLE_AUTH_KEY);
+}
+
+function googleSignOut() {
+  setGoogleUser(null);
+  if (window.google && google.accounts && google.accounts.id) {
+    google.accounts.id.disableAutoSelect();
+  }
+  renderGoogleUser();
+  toast("Sesión cerrada");
+}
+
+function handleCredentialResponse(response) {
+  const payload = decodeJwtPayload(response.credential);
+  if (!payload) { toast("No se pudo leer la credencial de Google"); return; }
+  const user = {
+    sub: payload.sub,
+    name: payload.name,
+    email: payload.email,
+    picture: payload.picture,
+    given_name: payload.given_name,
+  };
+  setGoogleUser(user);
+  renderGoogleUser();
+  toast("¡Bienvenido, " + (user.given_name || user.name) + "!");
+}
+
+function renderGoogleUser() {
+  const box = $("#google-auth");
+  if (!box) return;
+  const u = getGoogleUser();
+  if (u) {
+    box.innerHTML = `
+      <div class="google-user">
+        <img class="google-avatar" src="${u.picture}" alt="${u.name || ''}" referrerpolicy="no-referrer" />
+        <span class="google-name">${u.name || u.email}</span>
+        <button class="google-logout" id="google-logout" type="button" title="Cerrar sesión">Salir</button>
+      </div>`;
+    const btn = $("#google-logout");
+    if (btn) btn.addEventListener("click", googleSignOut);
+  } else {
+    box.innerHTML = '<div id="g_id_signin"></div>';
+    if (window.google && google.accounts && google.accounts.id) {
+      google.accounts.id.renderButton(box.querySelector("#g_id_signin"), {
+        theme: "outline", size: "medium", type: "standard", shape: "pill",
+        text: "signin_with", locale: "es"
+      });
+    }
+  }
+}
+
+function initGoogleAuth() {
+  const box = $("#google-auth");
+  if (!box) return;
+  if (!window.google || !google.accounts || !google.accounts.id) {
+    // GIS aún no cargó; reintentar
+    setTimeout(initGoogleAuth, 300);
+    return;
+  }
+  google.accounts.id.initialize({
+    client_id: GOOGLE_CLIENT_ID,
+    callback: handleCredentialResponse,
+    auto_select: false,
+    cancel_on_tap_outside: true,
+  });
+  renderGoogleUser();
+}
+
 /* ---------- Init ---------- */
 let inited = false;
 function init() {
@@ -559,6 +649,7 @@ function init() {
 
   applyTheme();
   bindEvents();
+  initGoogleAuth();
   bindScrollProgress();
   renderGrid();
   renderTabla();

@@ -12,6 +12,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
   <meta name="theme-color" content="#ff3d5a" />
+  <!-- Google Identity Services (login por Google). Sustituye TU_CLIENT_ID por tu Client ID de Google Cloud Console. -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
 
@@ -40,6 +42,7 @@
         <a href="#contacto" class="nav__link" data-view="contacto">Contacto</a>
       </nav>
       <div class="navbar__actions">
+        <div id="google-auth" class="google-auth" aria-label="Acceso con Google"></div>
         <button class="icon-btn" id="theme-toggle" title="Cambiar tema" aria-label="Cambiar tema">🌙</button>
         <button class="btn btn--primary" id="btn-menu" aria-label="Abrir menú">☰</button>
       </div>

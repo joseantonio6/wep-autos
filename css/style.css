@@ -505,6 +505,22 @@ img.brand__logo { background: none; object-fit: contain; }
 /* ---------- Tabla mini (comparativa rápida) ---------- */
 .tabla--mini { min-width: 640px; }
 
+/* ---------- Login por Google ---------- */
+.google-auth { display: flex; align-items: center; min-height: 36px; }
+.google-user { display: flex; align-items: center; gap: .5rem; }
+.google-avatar { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--border); object-fit: cover; }
+.google-name { font-size: .85rem; font-weight: 600; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.google-logout {
+  background: transparent; border: 1px solid var(--border); color: var(--text-dim);
+  padding: .25rem .6rem; border-radius: 999px; font-size: .78rem; cursor: pointer;
+  transition: all .2s;
+}
+.google-logout:hover { color: var(--accent); border-color: var(--accent); }
+
+@media (max-width: 768px) {
+  .google-name { display: none; }
+}
+
 @media (max-width: 768px) {
   .cta-band { grid-template-columns: 1fr; }
   .cta-band__info { grid-template-columns: 1fr; }
