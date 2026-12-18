@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://joseantonio6.github.io/wep-autos/sitemap.xml

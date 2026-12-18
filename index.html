@@ -1,346 +1,523 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AutoPrime — Concesionario Premium</title>
-  <meta name="description" content="AutoPrime: concesionario premium de autos deportivos, SUV y eléctricos. Busca, filtra y guarda tus favoritos." />
-  <link rel="stylesheet" href="css/style.css" />
-  <!-- Logo / favicon -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AutoPrime | Showroom de autos premium en Santo Domingo</title>
+  <meta name="description" content="Showroom automotriz en Santo Domingo: 16 vehículos reales entre deportivos, SUV, eléctricos y pickups. Ficha técnica, comparador, favoritos y cotización directa." />
+  <meta name="theme-color" content="#0b0c0e" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="author" content="AutoPrime · IPPJB" />
+  <link rel="canonical" href="https://joseantonio6.github.io/wep-autos/" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_DO" />
+  <meta property="og:site_name" content="AutoPrime" />
+  <meta property="og:title" content="AutoPrime | Showroom de autos premium" />
+  <meta property="og:description" content="16 vehículos reales, fichas técnicas, comparador y financiación a tu medida. Proyecto educativo IPPJB." />
+  <meta property="og:url" content="https://joseantonio6.github.io/wep-autos/" />
+  <meta property="og:image" content="https://joseantonio6.github.io/wep-autos/assets/img/og-autoprime.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="AutoPrime: potencia que se siente. 16 vehículos en stock." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AutoPrime | Showroom de autos premium" />
+  <meta name="twitter:description" content="Deportivos, SUV, eléctricos y pickups con ficha técnica, comparador y cotización directa." />
+  <meta name="twitter:image" content="https://joseantonio6.github.io/wep-autos/assets/img/og-autoprime.jpg" />
+
+  <!-- Iconos y manifiesto -->
   <link rel="icon" href="favicon.ico" sizes="any" />
-  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
-  <meta name="theme-color" content="#ff3d5a" />
-  <!-- Google Identity Services (login por Google). Sustituye TU_CLIENT_ID por tu Client ID de Google Cloud Console. -->
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <link rel="manifest" href="manifest.webmanifest" />
+
+  <!-- Fuentes y recurso principal -->
+  <link rel="preload" href="assets/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" as="image" type="image/webp" href="assets/img/cars/opt/08-chevrolet-corvette-c8-1280.webp" imagesrcset="assets/img/cars/opt/08-chevrolet-corvette-c8-480.webp 480w, assets/img/cars/opt/08-chevrolet-corvette-c8-960.webp 960w, assets/img/cars/opt/08-chevrolet-corvette-c8-1280.webp 1280w" imagesizes="(max-width: 960px) 94vw, 600px" fetchpriority="high" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Datos estructurados -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoDealer",
+    "name": "AutoPrime",
+    "description": "Showroom automotriz con deportivos, SUV, eléctricos y pickups seleccionados, ficha técnica, comparador y atención personalizada.",
+    "url": "https://joseantonio6.github.io/wep-autos/",
+    "logo": "https://joseantonio6.github.io/wep-autos/assets/img/logo.svg",
+    "image": "https://joseantonio6.github.io/wep-autos/assets/img/og-autoprime.jpg",
+    "telephone": "+1-809-555-0123",
+    "email": "ventas@autoprime.do",
+    "priceRange": "$$$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Av. Winston Churchill 123",
+      "addressLocality": "Santo Domingo",
+      "addressCountry": "DO"
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "opens": "09:00",
+      "closes": "19:00"
+    }
+  }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Saltar al contenido principal</a>
 
-  <!-- Vídeo de presentación de fondo (toda la página) -->
-  <video class="bg-video" autoplay muted loop playsinline preload="auto"
-         poster="assets/img/cars/13-lamborghini-huracan-evo.jpg" aria-hidden="true">
-    <source src="assets/video/hero.mp4" type="video/mp4" />
-  </video>
-  <div class="bg-overlay" aria-hidden="true"></div>
-
-  <!-- Barra de progreso de lectura -->
-  <div class="progress" id="progress" aria-hidden="true"></div>
-
-  <!-- ===== Barra de navegación ===== -->
-  <header class="navbar" id="navbar">
-    <div class="navbar__inner">
-      <a href="#inicio" class="brand" data-view="inicio">
-        <img class="brand__logo" src="assets/img/logo.svg" alt="AutoPrime" width="38" height="38" />
-        <span class="brand__name">Auto<span class="brand__accent">Prime</span></span>
+  <header class="site-header" id="site-header">
+    <div class="container header__inner">
+      <a class="brand" href="#inicio">
+        <img class="brand__logo" src="assets/img/logo.svg" alt="" width="40" height="40" />
+        <span class="brand__text">
+          <span class="brand__name">Auto<span>Prime</span></span>
+          <span class="brand__sub">Showroom premium</span>
+        </span>
       </a>
-      <nav class="nav" id="nav">
-        <a href="#inicio" class="nav__link" data-view="inicio">Inicio</a>
-        <a href="#catalogo" class="nav__link" data-view="catalogo">Catálogo</a>
-        <a href="#comparativa" class="nav__link" data-view="comparativa">Comparativa</a>
-        <a href="#favoritos" class="nav__link" data-view="favoritos">Favoritos <span class="badge" id="fav-count">0</span></a>
-        <a href="#contacto" class="nav__link" data-view="contacto">Contacto</a>
+
+      <nav class="nav" id="nav" aria-label="Navegación principal">
+        <a class="nav__link" href="#inicio" data-view="inicio">Inicio</a>
+        <a class="nav__link" href="#catalogo" data-view="catalogo">Catálogo</a>
+        <a class="nav__link" href="#comparativa" data-view="comparativa">Comparativa</a>
+        <a class="nav__link" href="#favoritos" data-view="favoritos">Favoritos <span class="nav__count" id="fav-count" hidden>0</span></a>
+        <a class="nav__link" href="#contacto" data-view="contacto">Contacto</a>
       </nav>
-      <div class="navbar__actions">
-        <div id="google-auth" class="google-auth" aria-label="Acceso con Google"></div>
-        <button class="icon-btn" id="theme-toggle" title="Cambiar tema" aria-label="Cambiar tema">🌙</button>
-        <button class="btn btn--primary" id="btn-menu" aria-label="Abrir menú">☰</button>
+
+      <div class="header__actions">
+        <div class="google-auth" id="google-auth" hidden></div>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Cambiar a tema claro" title="Cambiar tema">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <main id="main">
-    <!-- ===== Vista: Inicio ===== -->
-    <div class="view" data-view="inicio">
-    <!-- ===== Hero ===== -->
-    <section class="hero" id="inicio">
-      <div class="hero__content">
-        <p class="hero__eyebrow">Concesionario premium · Desde 2012</p>
-        <h1 class="hero__title">Encuentra el auto de <span class="grad">tus sueños</span></h1>
-        <p class="hero__subtitle">Más de 120 vehículos certificados, garantía de 3 años y financiación al instante. Explora, compara y guarda tus favoritos.</p>
-        <form class="hero__search" id="hero-search" role="search">
-          <input type="search" id="hero-search-input" placeholder="Busca por marca o modelo… (ej. BMW, Mustang)" aria-label="Buscar vehículo" />
-          <button type="submit" class="btn btn--primary">Buscar</button>
+  <main id="main" tabindex="-1">
+    <!-- ============ INICIO ============ -->
+    <section class="view active" data-view="inicio" aria-labelledby="titulo-inicio">
+      <div class="hero">
+        <div class="container hero__inner">
+          <div class="hero__copy">
+            <p class="eyebrow">Showroom premium · Santo Domingo</p>
+            <h1 class="hero__title" id="titulo-inicio">Potencia que <span>se siente.</span></h1>
+            <p class="hero__lead">Deportivos, SUV, eléctricos y pickups seleccionados uno a uno. Consulta la ficha técnica, compara cifras reales y agenda tu prueba de manejo con AutoPrime.</p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="#catalogo">Explorar catálogo
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a class="btn btn--ghost" href="#comparativa">Comparar modelos</a>
+            </div>
+            <dl class="hero__stats">
+              <div class="stat"><dt>Vehículos en stock</dt><dd data-count="16">16</dd></div>
+              <div class="stat"><dt>Marcas premium</dt><dd data-count="14">14</dd></div>
+              <div class="stat"><dt>Categorías</dt><dd data-count="4">4</dd></div>
+              <div class="stat"><dt>Años de garantía</dt><dd data-count="3">3</dd></div>
+            </dl>
+          </div>
+
+          <div class="hero__visual">
+            <figure class="hero__frame">
+              <span class="hero__tag">Destacado</span>
+              <a class="hero__spec-link" href="#detalle/8">Ver ficha</a>
+              <picture>
+                <source type="image/webp" srcset="assets/img/cars/opt/08-chevrolet-corvette-c8-480.webp 480w, assets/img/cars/opt/08-chevrolet-corvette-c8-960.webp 960w, assets/img/cars/opt/08-chevrolet-corvette-c8-1280.webp 1280w" sizes="(max-width: 960px) 94vw, 600px" />
+                <img src="assets/img/cars/opt/08-chevrolet-corvette-c8-1280.webp" alt="Chevrolet Corvette C8 2025" width="1280" height="720" fetchpriority="high" decoding="async" />
+              </picture>
+              <figcaption class="hero__spec">
+                <div class="hero__spec-name"><small>Chevrolet · 2025</small>Corvette C8</div>
+                <dl class="hero__spec-data">
+                  <div><dt>Potencia</dt><dd>495 CV</dd></div>
+                  <div><dt>0–100 km/h</dt><dd>2.9 s</dd></div>
+                  <div><dt>Vel. máx.</dt><dd>312 km/h</dd></div>
+                </dl>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <!-- Marquesina de marcas -->
+      <div class="brands" aria-label="Marcas disponibles en AutoPrime">
+        <div class="brands__track">
+          <div class="brands__group">
+            <span>BMW</span><span>Ford</span><span>Tesla</span><span>Porsche</span><span>Toyota</span><span>Audi</span><span>Mercedes-Benz</span><span>Chevrolet</span><span>Honda</span><span>Volvo</span><span>Nissan</span><span>Hyundai</span><span>Lamborghini</span><span>Jeep</span>
+          </div>
+          <div class="brands__group" aria-hidden="true">
+            <span>BMW</span><span>Ford</span><span>Tesla</span><span>Porsche</span><span>Toyota</span><span>Audi</span><span>Mercedes-Benz</span><span>Chevrolet</span><span>Honda</span><span>Volvo</span><span>Nissan</span><span>Hyundai</span><span>Lamborghini</span><span>Jeep</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Destacados -->
+      <div class="section" id="destacados">
+        <div class="container">
+          <div class="sec-head">
+            <div>
+              <p class="eyebrow">Selección AutoPrime</p>
+              <h2 class="sec-title">Destacados de la semana</h2>
+            </div>
+            <a class="link-more" href="#catalogo">Ver todo el catálogo
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+          <div class="grid grid--4" id="grid-destacados"></div>
+        </div>
+      </div>
+
+      <!-- Comparativa rápida -->
+      <div class="section section--alt" id="comparativa-rapida">
+        <div class="container">
+          <div class="sec-head">
+            <div>
+              <p class="eyebrow">Cifras sobre la mesa</p>
+              <h2 class="sec-title">Comparativa rápida</h2>
+            </div>
+            <a class="link-more" href="#comparativa">Abrir comparador
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+          <div class="table-wrap">
+            <table class="tabla" id="tabla-mini">
+              <caption class="sr-only">Los cuatro vehículos con más potencia del catálogo</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Modelo</th>
+                  <th scope="col">Potencia</th>
+                  <th scope="col">0–100 km/h</th>
+                  <th scope="col">Vel. máxima</th>
+                  <th scope="col">Precio</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-mini-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Financiación -->
+      <div class="section" id="financiacion">
+        <div class="container">
+          <div class="promo">
+            <div class="promo__media">
+              <img src="assets/img/cars/opt/04-porsche-911-carrera-s-1280.webp" srcset="assets/img/cars/opt/04-porsche-911-carrera-s-480.webp 480w, assets/img/cars/opt/04-porsche-911-carrera-s-960.webp 960w, assets/img/cars/opt/04-porsche-911-carrera-s-1280.webp 1280w" sizes="(max-width: 960px) 100vw, 46vw" alt="Porsche 911 Carrera S 2025" width="1280" height="720" loading="lazy" decoding="async" />
+            </div>
+            <div class="promo__body">
+              <p class="eyebrow">Financiación</p>
+              <h2 class="sec-title">Tu próximo auto, a tu ritmo</h2>
+              <p>Trabajamos planes de financiación flexibles con entrada desde el 20 % y cuotas adaptadas a tu presupuesto. Te acompañamos en todo el proceso, sin letra pequeña.</p>
+              <ul class="promo__list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Respuesta de preaprobación en menos de 24 horas.</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Plazos de 12 a 60 meses y opción de abono anticipado.</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Asesoría personalizada, presencial o por WhatsApp.</span></li>
+              </ul>
+              <a class="btn btn--primary" href="#contacto">Solicitar cotización</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Favoritos teaser -->
+      <div class="section section--alt" id="favoritos-teaser">
+        <div class="container">
+          <div class="sec-head">
+            <div>
+              <p class="eyebrow">Tu garaje personal</p>
+              <h2 class="sec-title">Guardados en favoritos</h2>
+            </div>
+            <a class="link-more" href="#favoritos">Ver todos los favoritos
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+          <div id="fav-teaser"></div>
+        </div>
+      </div>
+
+      <!-- Cómo funciona -->
+      <div class="section" id="como-funciona">
+        <div class="container">
+          <p class="eyebrow">Un proceso claro</p>
+          <h2 class="sec-title">Así de fácil es estrenar</h2>
+          <div class="steps">
+            <article class="step reveal">
+              <div class="step__num" aria-hidden="true">01</div>
+              <h3>Explora el catálogo</h3>
+              <p>Filtra por tipo y presupuesto entre nuestros 16 vehículos disponibles.</p>
+            </article>
+            <article class="step reveal">
+              <div class="step__num" aria-hidden="true">02</div>
+              <h3>Compara la ficha</h3>
+              <p>Revisa potencia, aceleración, velocidad máxima y equipamiento de cada modelo.</p>
+            </article>
+            <article class="step reveal">
+              <div class="step__num" aria-hidden="true">03</div>
+              <h3>Solicita tu cotización</h3>
+              <p>Cuéntanos qué buscas y te preparamos una propuesta de financiación a medida.</p>
+            </article>
+            <article class="step reveal">
+              <div class="step__num" aria-hidden="true">04</div>
+              <h3>Agenda la entrega</h3>
+              <p>Prueba de manejo, documentación y entrega a domicilio en Santo Domingo.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ============ CATÁLOGO ============ -->
+    <section class="view" data-view="catalogo" aria-labelledby="titulo-catalogo">
+      <div class="container page-head">
+        <p class="eyebrow">Catálogo completo</p>
+        <h1 class="sec-title sec-title--xl" id="titulo-catalogo">Encuentra tu próximo auto</h1>
+        <p class="view__lead">16 vehículos reales, con fotografías y fichas verificadas. Filtra por tipo o presupuesto y guarda tus favoritos.</p>
+      </div>
+      <div class="container catalog-body">
+        <form class="catalog-toolbar" id="filtros" aria-label="Filtrar catálogo">
+          <div class="filters">
+            <div class="field field--search">
+              <label for="buscar">Buscar</label>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input class="input" id="buscar" name="buscar" type="search" placeholder="Marca, modelo o tipo…" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="tipo">Tipo</label>
+              <select class="select" id="tipo" name="tipo">
+                <option value="">Todos los tipos</option>
+                <option value="Deportivo">Deportivo</option>
+                <option value="SUV">SUV</option>
+                <option value="Eléctrico">Eléctrico</option>
+                <option value="Pickup">Pickup</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="precio">Presupuesto</label>
+              <select class="select" id="precio" name="precio">
+                <option value="">Cualquier precio</option>
+                <option value="50000">Hasta $50,000</option>
+                <option value="80000">Hasta $80,000</option>
+                <option value="120000">Hasta $120,000</option>
+                <option value="200000">Hasta $200,000</option>
+                <option value="200001">Más de $200,000</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="orden">Ordenar por</label>
+              <select class="select" id="orden" name="orden">
+                <option value="relevancia">Relevancia</option>
+                <option value="precio-asc">Precio: menor a mayor</option>
+                <option value="precio-desc">Precio: mayor a menor</option>
+                <option value="hp-desc">Potencia (CV)</option>
+                <option value="cero-asc">0–100 km/h más rápido</option>
+              </select>
+            </div>
+            <button class="btn btn--ghost btn--sm" id="btn-limpiar" type="button" data-accion="limpiar">Limpiar filtros</button>
+          </div>
         </form>
-        <div class="hero__cta">
-          <a href="#catalogo" class="btn btn--ghost">Ver catálogo ↓</a>
-          <a href="#contacto" class="btn btn--outline">Agendar prueba</a>
-        </div>
-      </div>
-      <div class="hero__art" aria-hidden="true">
-        <div class="hero__car" id="hero-car"></div>
-      </div>
-    </section>
 
-    <!-- ===== Cifras ===== -->
-    <section class="stats" aria-label="Cifras del concesionario">
-      <div class="stat"><span class="stat__num" data-count="120">0</span><span class="stat__label">Vehículos en stock</span></div>
-      <div class="stat"><span class="stat__num" data-count="15">0</span><span class="stat__label">Años de experiencia</span></div>
-      <div class="stat"><span class="stat__num" data-count="98">0</span><span class="stat__label">% clientes satisfechos</span></div>
-      <div class="stat"><span class="stat__num" data-count="3">0</span><span class="stat__label">Años de garantía</span></div>
-    </section>
-
-    <!-- ===== Marquesina de marcas ===== -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <span>BMW</span><span>·</span><span>Ford</span><span>·</span><span>Tesla</span><span>·</span><span>Porsche</span><span>·</span><span>Toyota</span><span>·</span><span>Audi</span><span>·</span><span>Mercedes</span><span>·</span><span>Chevrolet</span><span>·</span><span>Honda</span><span>·</span><span>Volvo</span><span>·</span><span>Nissan</span><span>·</span><span>Hyundai</span><span>·</span><span>Lamborghini</span><span>·</span><span>Jeep</span><span>·</span><span>BMW</span><span>·</span><span>Ford</span><span>·</span><span>Tesla</span><span>·</span><span>Porsche</span><span>·</span><span>Toyota</span><span>·</span><span>Audi</span><span>·</span><span>Mercedes</span><span>·</span><span>Chevrolet</span><span>·</span><span>Honda</span><span>·</span><span>Volvo</span><span>·</span><span>Nissan</span><span>·</span><span>Hyundai</span><span>·</span><span>Lamborghini</span><span>·</span><span>Jeep</span>
-      </div>
-    </div>
-
-    <!-- ===== Destacados ===== -->
-    <section class="home-sec" id="destacados">
-      <div class="section-head reveal">
-        <h2 class="section-title">Destacados de la semana</h2>
-        <p class="section-sub">Una selección de nuestros modelos más deseados.</p>
-      </div>
-      <div class="grid grid--4" id="grid-destacados"></div>
-      <div class="home-sec__more reveal">
-        <a href="#catalogo" class="btn btn--primary">Ver todo el catálogo →</a>
-      </div>
-    </section>
-
-    <!-- ===== Comparativa rápida ===== -->
-    <section class="home-sec" id="comparativa-rapida">
-      <div class="section-head reveal">
-        <h2 class="section-title">Comparativa rápida</h2>
-        <p class="section-sub">Los modelos más potentes, cara a cara. En la sección Comparativa puedes ordenar la tabla completa.</p>
-      </div>
-      <div class="tabla-wrap reveal">
-        <table class="tabla tabla--mini">
-          <thead>
-            <tr>
-              <th>Modelo</th>
-              <th class="num">CV</th>
-              <th class="num">0-100 (s)</th>
-              <th class="num">Vel. máx (km/h)</th>
-              <th class="num">Precio</th>
-              <th>Acciones</th>
-            </tr>
-          </thead>
-          <tbody id="tabla-mini-body"></tbody>
-        </table>
-      </div>
-      <div class="home-sec__more reveal">
-        <a href="#comparativa" class="btn btn--ghost">Ver comparativa completa →</a>
-      </div>
-    </section>
-
-    <!-- ===== Favoritos (resumen) ===== -->
-    <section class="home-sec" id="favoritos-teaser">
-      <div class="section-head reveal">
-        <h2 class="section-title">Tus favoritos</h2>
-        <p class="section-sub">Guarda los autos que te gustan y compáralos cuando quieras.</p>
-      </div>
-      <div id="fav-teaser" class="reveal"></div>
-    </section>
-
-    <!-- ===== Servicios ===== -->
-    <section class="home-sec" id="servicios">
-      <div class="section-head reveal">
-        <h2 class="section-title">Por qué elegir AutoPrime</h2>
-        <p class="section-sub">Más de una década poniendo a las personas al volante.</p>
-      </div>
-      <div class="features">
-        <article class="feature reveal">
-          <span class="feature__ico">🛡️</span>
-          <h3 class="feature__title">Garantía de 3 años</h3>
-          <p class="feature__text">Todos nuestros vehículos incluyen garantía oficial y una revisión de 150 puntos.</p>
-        </article>
-        <article class="feature reveal">
-          <span class="feature__ico">💳</span>
-          <h3 class="feature__title">Financiación al instante</h3>
-          <p class="feature__text">Aprueba tu crédito en minutos, con o sin entrada, y a tu medida.</p>
-        </article>
-        <article class="feature reveal">
-          <span class="feature__ico">🚚</span>
-          <h3 class="feature__title">Entrega a domicilio</h3>
-          <p class="feature__text">Llevamos tu auto hasta tu puerta en todo el país, sin coste extra.</p>
-        </article>
-        <article class="feature reveal">
-          <span class="feature__ico">🔧</span>
-          <h3 class="feature__title">Servicio posventa</h3>
-          <p class="feature__text">Taller propio, repuestos originales y mantenimiento con cita previa.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- ===== Contacto rápido ===== -->
-    <section class="home-sec" id="contacto-rapido">
-      <div class="cta-band reveal">
-        <div class="cta-band__text">
-          <h2 class="cta-band__title">¿Listo para tu próximo auto?</h2>
-          <p class="cta-band__sub">Visítanos o escríbenos: te llamamos en menos de 24 horas.</p>
-          <ul class="cta-band__info">
-            <li>📞 +1 (809) 555-0123</li>
-            <li>✉️ ventas@autoprime.do</li>
-            <li>📍 Av. Winston Churchill 123, Santo Domingo</li>
-            <li>🕘 Lun–Sáb · 9:00–19:00</li>
-          </ul>
-        </div>
-        <div class="cta-band__actions">
-          <a href="#contacto" class="btn btn--primary">Agendar una prueba</a>
-          <a href="#catalogo" class="btn btn--outline">Explorar catálogo</a>
-        </div>
-      </div>
-    </section>
-    </div><!-- /vista inicio -->
-
-    <!-- ===== Vista: Catálogo ===== -->
-    <div class="view" data-view="catalogo">
-    <section class="catalogo" id="catalogo">
-      <div class="section-head">
-        <h2 class="section-title">Catálogo</h2>
-        <p class="section-sub">Filtra por marca, precio o tipo. Ordena como prefieras.</p>
-      </div>
-
-      <div class="filtros" id="filtros">
-        <div class="filtro">
-          <label for="f-buscar">Buscar</label>
-          <input type="search" id="f-buscar" placeholder="Marca o modelo…" />
-        </div>
-        <div class="filtro">
-          <label for="f-marca">Marca</label>
-          <select id="f-marca"><option value="">Todas</option></select>
-        </div>
-        <div class="filtro">
-          <label for="f-tipo">Tipo</label>
-          <select id="f-tipo">
-            <option value="">Todos</option>
-            <option value="Deportivo">Deportivo</option>
-            <option value="SUV">SUV</option>
-            <option value="Sedán">Sedán</option>
-            <option value="Eléctrico">Eléctrico</option>
-            <option value="Pickup">Pickup</option>
-          </select>
-        </div>
-        <div class="filtro">
-          <label for="f-precio">Precio máx.</label>
-          <select id="f-precio">
-            <option value="">Sin límite</option>
-            <option value="30000">Hasta $30.000</option>
-            <option value="50000">Hasta $50.000</option>
-            <option value="80000">Hasta $80.000</option>
-            <option value="120000">Hasta $120.000</option>
-          </select>
-        </div>
-        <div class="filtro">
-          <label for="f-orden">Ordenar</label>
-          <select id="f-orden">
-            <option value="destacado">Destacados</option>
-            <option value="precio-asc">Precio: menor a mayor</option>
-            <option value="precio-desc">Precio: mayor a menor</option>
-            <option value="hp-desc">Potencia: mayor a menor</option>
-            <option value="anio-desc">Año: más reciente</option>
-          </select>
-        </div>
-        <button class="btn btn--ghost" id="f-limpiar">Limpiar filtros</button>
-      </div>
-
-      <div class="grid" id="grid" aria-live="polite"></div>
-      <div class="vacio hidden" id="vacio">
-        <p>😕 No encontramos vehículos con esos filtros.</p>
-        <button class="btn btn--primary" id="vacio-btn">Ver todos</button>
-      </div>
-    </section>
-    </div><!-- /vista catálogo -->
-
-    <!-- ===== Vista: Comparativa ===== -->
-    <div class="view" data-view="comparativa">
-    <section class="comparativa" id="comparativa">
-      <div class="section-head reveal">
-        <h2 class="section-title">Tabla comparativa</h2>
-        <p class="section-sub">Todos los modelos de un vistazo. Haz clic en una cabecera para ordenar.</p>
-      </div>
-      <p class="tabla-resumen reveal" id="tabla-resumen"></p>
-      <div class="tabla-wrap reveal">
-        <table class="tabla" id="tabla-cars">
-          <thead>
-            <tr>
-              <th data-sort="marca">Modelo</th>
-              <th data-sort="tipo">Tipo</th>
-              <th data-sort="anio" class="num">Año</th>
-              <th data-sort="hp" class="num">CV</th>
-              <th data-sort="cero" class="num">0-100 (s)</th>
-              <th data-sort="vel" class="num">Vel. máx (km/h)</th>
-              <th data-sort="precio" class="num">Precio</th>
-              <th>Acciones</th>
-            </tr>
-          </thead>
-          <tbody id="tabla-body"></tbody>
-        </table>
-      </div>
-    </section>
-    </div><!-- /vista comparativa -->
-
-    <!-- ===== Vista: Favoritos ===== -->
-    <div class="view" data-view="favoritos">
-    <section class="favoritos" id="favoritos">
-      <div class="section-head">
-        <h2 class="section-title">Tus favoritos</h2>
-        <p class="section-sub">Se guardan en tu navegador (localStorage).</p>
-      </div>
-      <div class="grid grid--fav" id="grid-fav"></div>
-      <p class="vacio" id="fav-vacio">Aún no tienes favoritos. Toca el ♥ en cualquier auto.</p>
-    </section>
-    </div><!-- /vista favoritos -->
-
-    <!-- ===== Vista: Contacto ===== -->
-    <div class="view" data-view="contacto">
-    <section class="contacto" id="contacto">
-      <div class="section-head">
-        <h2 class="section-title">Contacto</h2>
-        <p class="section-sub">Cuéntanos qué buscas y te llamamos en menos de 24 h.</p>
-      </div>
-      <form class="contacto__form" id="contacto-form">
-        <div class="form-row">
-          <div class="form-group">
-            <label for="c-nombre">Nombre</label>
-            <input type="text" id="c-nombre" required placeholder="Tu nombre" />
-          </div>
-          <div class="form-group">
-            <label for="c-email">Correo</label>
-            <input type="email" id="c-email" required placeholder="tu@correo.com" />
+        <div class="toolbar__meta">
+          <p class="results-count" id="results-count" role="status" aria-live="polite"></p>
+          <div class="toolbar__tools">
+            <button class="btn btn--ghost btn--sm" id="btn-videos" type="button" aria-pressed="false" title="Reproduce un vídeo corto al pasar el ratón por cada tarjeta">Vídeos al pasar</button>
           </div>
         </div>
-        <div class="form-group">
-          <label for="c-mensaje">Mensaje</label>
-          <textarea id="c-mensaje" rows="4" required placeholder="Me interesa un SUV eléctrico…"></textarea>
-        </div>
-        <button type="submit" class="btn btn--primary">Enviar mensaje</button>
-      </form>
-    </section>
-    </div><!-- /vista contacto -->
 
-    <!-- ===== Vista: Detalle de vehículo (portal) ===== -->
-    <div class="view" data-view="detalle">
-    <section class="detalle" id="detalle">
-      <div id="detalle-contenido"></div>
+        <div class="grid" id="catalogo-grid"></div>
+        <div class="empty-state" id="catalogo-empty" hidden>
+          <strong>Sin resultados</strong>
+          <p>No encontramos vehículos con esos filtros. Prueba a ampliar el presupuesto o cambiar el tipo.</p>
+          <button class="btn btn--primary" type="button" data-accion="limpiar">Limpiar filtros</button>
+        </div>
+        <nav class="pagination" id="paginacion" aria-label="Paginación del catálogo"></nav>
+      </div>
     </section>
-    </div><!-- /vista detalle -->
+
+    <!-- ============ COMPARATIVA ============ -->
+    <section class="view" data-view="comparativa" aria-labelledby="titulo-comparativa">
+      <div class="container page-head">
+        <p class="eyebrow">Comparador técnico</p>
+        <h1 class="sec-title sec-title--xl" id="titulo-comparativa">Compara las cifras</h1>
+        <p class="view__lead">Toda la gama en una sola tabla. Haz clic en las cabeceras para ordenar por potencia, aceleración, velocidad o precio.</p>
+      </div>
+      <div class="container catalog-body">
+        <div class="toolbar__meta">
+          <p class="results-count" id="comparativa-count"></p>
+          <div class="toolbar__tools">
+            <a class="btn btn--ghost btn--sm" href="#catalogo">Volver al catálogo</a>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="tabla" id="tabla-catalogo">
+            <caption class="sr-only">Comparativa técnica y de precios de los 16 vehículos AutoPrime</caption>
+            <thead>
+              <tr>
+                <th scope="col" aria-sort="none"><button class="sort-btn" type="button" data-sort="modelo">Modelo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></th>
+                <th scope="col">Tipo</th>
+                <th scope="col" aria-sort="none"><button class="sort-btn" type="button" data-sort="hp">Potencia <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></th>
+                <th scope="col" aria-sort="none"><button class="sort-btn" type="button" data-sort="cero">0–100 km/h <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></th>
+                <th scope="col" aria-sort="none"><button class="sort-btn" type="button" data-sort="vel">Vel. máx. <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></th>
+                <th scope="col" aria-sort="none"><button class="sort-btn" type="button" data-sort="precio">Precio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></th>
+                <th scope="col"><span class="sr-only">Favorito</span></th>
+              </tr>
+            </thead>
+            <tbody id="tabla-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAVORITOS ============ -->
+    <section class="view" data-view="favoritos" aria-labelledby="titulo-favoritos">
+      <div class="container page-head">
+        <p class="eyebrow">Tu garaje</p>
+        <h1 class="sec-title sec-title--xl" id="titulo-favoritos">Favoritos guardados</h1>
+        <p class="view__lead">Los vehículos que marques con el corazón se guardan en este navegador para que los encuentres cuando quieras.</p>
+      </div>
+      <div class="container catalog-body">
+        <div class="grid" id="favoritos-grid"></div>
+        <div class="empty-state" id="favoritos-empty" hidden>
+          <strong>Aún no tienes favoritos</strong>
+          <p>Pulsa el corazón en cualquier vehículo del catálogo para añadirlo a tu garaje.</p>
+          <a class="btn btn--primary" href="#catalogo">Ir al catálogo</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACTO ============ -->
+    <section class="view" data-view="contacto" aria-labelledby="titulo-contacto">
+      <div class="container page-head">
+        <p class="eyebrow">Estamos para ayudarte</p>
+        <h1 class="sec-title sec-title--xl" id="titulo-contacto">Hablemos de tu próximo auto</h1>
+        <p class="view__lead">Escríbenos, llámanos o prepárate para visitarnos. Te respondemos en horario de showroom.</p>
+      </div>
+      <div class="container contact-body">
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h2>Datos de contacto</h2>
+            <ul class="contact-list">
+              <li>
+                <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+                <div><strong>Showroom</strong><span>Av. Winston Churchill 123, Santo Domingo, República Dominicana</span></div>
+              </li>
+              <li>
+                <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+                <div><strong>Teléfono y WhatsApp</strong><a href="tel:+18095550123">+1 (809) 555-0123</a></div>
+              </li>
+              <li>
+                <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+                <div><strong>Correo electrónico</strong><a href="mailto:ventas@autoprime.do">ventas@autoprime.do</a></div>
+              </li>
+              <li>
+                <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                <div><strong>Horario</strong><span>Lunes a sábado, 9:00 – 19:00</span></div>
+              </li>
+            </ul>
+            <p class="form-note">AutoPrime es un proyecto de desarrollo web para IPPJB con fines educativos. Los datos de contacto son de demostración.</p>
+          </div>
+
+          <div class="contact-card">
+            <h2>Solicita una cotización</h2>
+            <form class="form" id="form-contacto" novalidate>
+              <div class="field">
+                <label for="nombre">Nombre completo *</label>
+                <input class="input" id="nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="form-status" />
+              </div>
+              <div class="field">
+                <label for="email">Correo electrónico *</label>
+                <input class="input" id="email" name="email" type="email" autocomplete="email" required aria-describedby="form-status" />
+              </div>
+              <div class="field">
+                <label for="telefono">Teléfono</label>
+                <input class="input" id="telefono" name="telefono" type="tel" autocomplete="tel" placeholder="+1 (809) …" />
+              </div>
+              <div class="field">
+                <label for="vehiculo-interes">Vehículo de interés</label>
+                <select class="select" id="vehiculo-interes" name="vehiculo">
+                  <option value="">Aún no lo sé / asesoría general</option>
+                </select>
+              </div>
+              <div class="field form__full">
+                <label for="mensaje">Mensaje *</label>
+                <textarea class="textarea" id="mensaje" name="mensaje" required placeholder="Cuéntanos qué buscas, tu presupuesto o si deseas agendar una prueba de manejo." aria-describedby="form-status"></textarea>
+              </div>
+              <div class="form__full form__check">
+                <input id="privacidad" name="privacidad" type="checkbox" required />
+                <label for="privacidad">He leído y acepto el <a href="privacidad.html">aviso de privacidad</a> para que AutoPrime me contacte sobre esta solicitud.</label>
+              </div>
+              <div class="form__full form__actions">
+                <button class="btn btn--primary" type="submit">Enviar por WhatsApp</button>
+                <button class="btn btn--ghost" type="button" id="btn-correo">Enviar por correo</button>
+              </div>
+            </form>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            <p class="form-note">Al pulsar un botón se abrirá WhatsApp o tu aplicación de correo con el mensaje listo para enviar. Esta web no almacena los datos del formulario.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DETALLE (dinámico) ============ -->
+    <section class="view" data-view="detalle" aria-label="Ficha del vehículo">
+      <div class="container detail-body" id="detalle-root"></div>
+    </section>
   </main>
 
-  <footer class="footer">
-    <p class="footer__links">
-      <a href="#inicio">Inicio</a> · <a href="#catalogo">Catálogo</a> ·
-      <a href="#comparativa">Comparativa</a> · <a href="#contacto">Contacto</a>
-    </p>
-    <div class="footer__bottom">
-      <p class="footer__copy">© 2026 AutoPrime. Todos los derechos reservados.</p>
-      <p class="footer__edu">Proyecto de desarrollo web para IPPJB, con fines educativos.</p>
-      <p class="footer__terms">
-        <span>Aviso de privacidad</span>
-        <span>Términos y condiciones</span>
-      </p>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__about">
+          <a class="brand" href="#inicio">
+            <img class="brand__logo" src="assets/img/logo.svg" alt="" width="40" height="40" loading="lazy" />
+            <span class="brand__text">
+              <span class="brand__name">Auto<span>Prime</span></span>
+              <span class="brand__sub">Showroom premium</span>
+            </span>
+          </a>
+          <p>Showroom automotriz de demostración con 16 vehículos reales, fichas técnicas, comparador y cotización directa por WhatsApp o correo.</p>
+        </div>
+        <div>
+          <h2 class="footer__title">Explorar</h2>
+          <ul class="footer__links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#catalogo">Catálogo</a></li>
+            <li><a href="#comparativa">Comparativa</a></li>
+            <li><a href="#favoritos">Favoritos</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer__title">Contacto</h2>
+          <ul class="footer__links">
+            <li><a href="tel:+18095550123">+1 (809) 555-0123</a></li>
+            <li><a href="mailto:ventas@autoprime.do">ventas@autoprime.do</a></li>
+            <li><span style="color: var(--text-dim); font-size: 0.92rem;">Av. Winston Churchill 123, Santo Domingo</span></li>
+            <li><span style="color: var(--text-dim); font-size: 0.92rem;">Lun–Sáb · 9:00 – 19:00</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <details class="credits">
+        <summary>Créditos de fotografías (Wikimedia Commons)</summary>
+        <ul id="creditos-lista"></ul>
+      </details>
+
+      <div class="footer__bottom">
+        <p>© 2026 AutoPrime. Todos los derechos reservados. Proyecto de desarrollo web para IPPJB, con fines educativos.</p>
+        <div class="footer__legal">
+          <a href="privacidad.html">Aviso de privacidad</a>
+          <a href="terminos.html">Términos y condiciones</a>
+        </div>
+      </div>
     </div>
-    <details class="creditos">
-      <summary>Créditos de las imágenes (Wikimedia Commons · licencias libres)</summary>
-      <ul id="creditos-lista"></ul>
-      <p class="creditos__note">Vídeos generados con ffmpeg a partir de las mismas fotografías.</p>
-    </details>
   </footer>
 
-  <div class="toast hidden" id="toast" role="status"></div>
-
-  <script src="js/main.js"></script>
+  <div class="theme-ripple" id="theme-ripple" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
