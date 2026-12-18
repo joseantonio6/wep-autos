@@ -1284,7 +1284,7 @@ th[aria-sort="descending"] .sort-btn svg {
 }
 .filters {
   display: grid;
-  grid-template-columns: 1.5fr repeat(3, 1fr) auto;
+  grid-template-columns: 1.5fr repeat(4, 1fr) auto;
   gap: 14px;
   align-items: end;
 }
@@ -2097,4 +2097,124 @@ th[aria-sort="descending"] .sort-btn svg {
   .legal-page {
     padding: 36px 18px 60px;
   }
+}
+
+/* ---------- Calculadora de financiación ---------- */
+.calc {
+  margin: 20px 0 22px;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 3px;
+}
+.calc summary {
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.calc summary::-webkit-details-marker { display: none; }
+.calc summary::after {
+  content: "+";
+  color: var(--accent-text);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+.calc[open] summary::after { content: "–"; }
+.calc summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+.calc__grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.calc__range { accent-color: var(--accent); padding: 0; height: 38px; }
+.calc__result {
+  margin: 14px 0 4px;
+  font-size: 0.95rem;
+  color: var(--text-dim);
+}
+.calc__result strong {
+  color: var(--text);
+  font-size: 1.1rem;
+}
+.calc__note {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-mute);
+}
+@media (max-width: 640px) {
+  .calc__grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- Preguntas frecuentes ---------- */
+.faq {
+  max-width: 860px;
+  margin-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.faq details {
+  border-bottom: 1px solid var(--border);
+}
+.faq summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 18px 40px 18px 0;
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--text);
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--accent-text);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+.faq details[open] summary::after { content: "–"; }
+.faq summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.faq details p {
+  margin: 0 0 18px;
+  color: var(--text-dim);
+  max-width: 72ch;
+}
+
+/* ---------- Botón flotante de WhatsApp ---------- */
+.wa-float {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 60;
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #25d366;
+  color: #052e16;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.wa-float svg { width: 28px; height: 28px; }
+.wa-float:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45); }
+.wa-float:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+@media (max-width: 640px) {
+  .wa-float { right: 16px; bottom: 16px; width: 50px; height: 50px; }
+  .wa-float svg { width: 26px; height: 26px; }
 }

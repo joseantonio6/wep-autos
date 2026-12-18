@@ -18,7 +18,13 @@
   });
   const fmtPrice = (n) => usd.format(n);
   const fmtCero = (n) => Number(n).toFixed(1).replace(".", ",");
-  const cuotaMensual = (precio) => Math.round((precio * 0.8) / 60);
+  const cuotaMensual = (precio, enganchePct = 20, meses = 60, tasaAnual = 8) => {
+    const capital = Math.max(0, precio * (1 - enganchePct / 100));
+    const r = tasaAnual / 100 / 12;
+    if (r <= 0) return Math.round(capital / meses);
+    const factor = Math.pow(1 + r, meses);
+    return Math.round((capital * r * factor) / (factor - 1));
+  };
   const pad2 = (n) => String(n).padStart(2, "0");
   const imgBase = (v) => `assets/img/cars/opt/${pad2(v.id)}-${v.slug}`;
   const videoSrc = (v) => `assets/video/cars/${pad2(v.id)}-${v.slug}.mp4`;
@@ -81,11 +87,18 @@
     },
   };
 
+  const temaGuardado = localStorage.getItem("autoprime-tema");
+  const temaInicial =
+    temaGuardado === "light" || temaGuardado === "dark"
+      ? temaGuardado
+      : window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches
+        ? "light"
+        : "dark";
   const state = {
     vista: "inicio",
-    tema: localStorage.getItem("autoprime-tema") === "light" ? "light" : "dark",
+    tema: temaInicial,
     favs: loadFavs(),
-    filtros: { q: "", tipo: "", precio: "", orden: "relevancia" },
+    filtros: { q: "", tipo: "", anio: "", precio: "", orden: "relevancia" },
     pagina: 1,
     porPagina: 12,
     videosHover: false,
@@ -290,7 +303,7 @@
 
   /* ---------- Catálogo ---------- */
   function getFiltrados() {
-    const { q, tipo, precio, orden } = state.filtros;
+    const { q, tipo, anio, precio, orden } = state.filtros;
     let list = VEHICLES.slice();
     const term = q.trim().toLowerCase();
     if (term) {
@@ -299,6 +312,7 @@
       );
     }
     if (tipo) list = list.filter((v) => v.tipo === tipo);
+    if (anio) list = list.filter((v) => String(v.anio) === anio);
     if (precio) {
       const max = Number(precio);
       list = max === 200001 ? list.filter((v) => v.precio > 200000) : list.filter((v) => v.precio <= max);
@@ -351,7 +365,7 @@
   }
 
   function limpiarFiltros() {
-    state.filtros = { q: "", tipo: "", precio: "", orden: "relevancia" };
+    state.filtros = { q: "", tipo: "", anio: "", precio: "", orden: "relevancia" };
     state.pagina = 1;
     const form = $("#filtros");
     if (form) form.reset();
@@ -506,6 +520,7 @@
     const base = imgBase(v);
     const fav = state.favs.has(v.id);
     const features = ["Garantía 3 años", "Financiación disponible", "Entrega a domicilio", "Documentos al día"];
+  // La cuota mostrada en la ficha usa los mismos valores por defecto que la calculadora.
 
     let rel = VEHICLES.filter((x) => x.id !== v.id && x.tipo === v.tipo);
     if (rel.length < 3) {
@@ -541,8 +556,8 @@
             </div>
             <div class="price">
               <span class="price__label">Cuota estimada</span>
-              <strong>${fmtPrice(cuotaMensual(v.precio))}<small>/mes</small></strong>
-              <span class="price__cuota">20 % inicial · 60 meses</span>
+              <strong><span id="cuota-valor">${fmtPrice(cuotaMensual(v.precio))}</span><small>/mes</small></strong>
+              <span class="price__cuota" id="cuota-detalle">20 % inicial · 60 meses · 8 % anual</span>
             </div>
           </div>
           <div class="detail__actions">
@@ -552,6 +567,32 @@
               ${HEART_SVG}<span data-fav-label>${fav ? "Guardado en favoritos" : "Guardar en favoritos"}</span>
             </button>
           </div>
+          <details class="calc" id="calc-financiacion" open>
+            <summary>Calculadora de financiación</summary>
+            <div class="calc__grid">
+              <div class="field">
+                <label for="calc-enganche">Enganche: <output id="calc-enganche-out" for="calc-enganche">20 %</output></label>
+                <input class="input calc__range" id="calc-enganche" type="range" min="10" max="50" step="5" value="20" />
+              </div>
+              <div class="field">
+                <label for="calc-plazo">Plazo</label>
+                <select class="select" id="calc-plazo">
+                  <option value="12">12 meses</option>
+                  <option value="24">24 meses</option>
+                  <option value="36">36 meses</option>
+                  <option value="48">48 meses</option>
+                  <option value="60" selected>60 meses</option>
+                  <option value="72">72 meses</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="calc-tasa">Tasa anual (%)</label>
+                <input class="input" id="calc-tasa" type="number" min="0" max="25" step="0.5" value="8" inputmode="decimal" />
+              </div>
+            </div>
+            <p class="calc__result">Cuota mensual: <strong id="calc-cuota">${fmtPrice(cuotaMensual(v.precio))}</strong> · Monto financiado: <span id="calc-monto">${fmtPrice(v.precio * 0.8)}</span></p>
+            <p class="calc__note">Cálculo orientativo (sistema francés). La oferta final puede variar según la entidad financiera.</p>
+          </details>
           <dl class="specs-grid">
             <div class="spec"><dt>Potencia</dt><dd>${v.hp}<small>CV</small></dd></div>
             <div class="spec"><dt>Aceleración 0–100 km/h</dt><dd>${fmtCero(v.cero)}<small>s</small></dd></div>
@@ -575,6 +616,29 @@
         </div>
         <div class="grid grid--3">${rel.map((x) => cardHTML(x)).join("")}</div>
       </div>`;
+
+    const calc = $("#calc-financiacion");
+    if (calc) {
+      const enganche = $("#calc-enganche");
+      const engancheOut = $("#calc-enganche-out");
+      const plazo = $("#calc-plazo");
+      const tasa = $("#calc-tasa");
+      const actualizarCalc = () => {
+        const pct = Math.min(50, Math.max(10, Number(enganche.value) || 20));
+        const meses = Number(plazo.value) || 60;
+        const tasaAnual = Math.min(25, Math.max(0, Number(tasa.value) || 0));
+        const cuota = cuotaMensual(v.precio, pct, meses, tasaAnual);
+        const monto = Math.round(v.precio * (1 - pct / 100));
+        engancheOut.textContent = `${pct} %`;
+        $("#calc-cuota").textContent = fmtPrice(cuota);
+        $("#calc-monto").textContent = fmtPrice(monto);
+        $("#cuota-valor").textContent = fmtPrice(cuota);
+        $("#cuota-detalle").textContent = `${pct} % inicial · ${meses} meses · ${String(tasaAnual).replace(".", ",")} % anual`;
+      };
+      calc.addEventListener("input", actualizarCalc);
+      calc.addEventListener("change", actualizarCalc);
+      actualizarCalc();
+    }
   }
 
   /* ---------- Toast ---------- */
@@ -1042,7 +1106,7 @@
         }, 180);
       });
     }
-    ["tipo", "precio", "orden"].forEach((id) => {
+    ["tipo", "anio", "precio", "orden"].forEach((id) => {
       const el = $("#" + id);
       if (el) {
         el.addEventListener("change", () => {
@@ -1119,4 +1183,14 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
+
+  // PWA: caché offline básica en producción (HTTPS/localhost)
+  if (
+    "serviceWorker" in navigator &&
+    (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")
+  ) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
 })();
